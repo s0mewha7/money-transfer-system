@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"errors"
+	"fmt"
+)
 
 type User struct {
 	ID      string
@@ -54,11 +57,21 @@ func (p *PaymentSystem) ProcessingTransaction(tx Transaction) error {
 	return nil
 }
 
-func (u *User) Deposit(amount float64) {
+func (u *User) Deposit(amount float64) errors {
+	if amount <= 0 {
+		return errors.New("amount <= 0!")
+	}
+
 	u.Balance += amount
+
+	return nil
 }
 
 func (u *User) Withdraw(amount float64) error {
+	if amount <= 0 {
+		return errors.New("amount <= 0!")
+	}
+
 	if u.Balance < amount {
 		return fmt.Errorf("insufficient funds: balance %.2f, requested %.2f", u.Balance, amount)
 	}
