@@ -11,11 +11,21 @@ type User struct {
 	Balance float64
 }
 
-func (u *User) Deposit(amount float64) {
+func (u *User) Deposit(amount float64) error {
+	if amount <= 0 {
+		return errors.New("amount <= 0!")
+	}
+
 	u.Balance += amount
+
+	return nil
 }
 
 func (u *User) Withdraw(amount float64) error {
+	if amount <= 0 {
+		return errors.New("amount <= 0!")
+	}
+
 	if u.Balance < amount {
 		return errors.New("недостаточно средств")
 	}
