@@ -57,7 +57,7 @@ func (p *PaymentSystem) ProcessingTransaction(tx Transaction) error {
 	return nil
 }
 
-func (u *User) Deposit(amount float64) errors {
+func (u *User) Deposit(amount float64) error {
 	if amount <= 0 {
 		return errors.New("amount <= 0!")
 	}
